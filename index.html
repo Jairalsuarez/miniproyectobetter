@@ -1,227 +1,203 @@
 <!doctype html>
-<html lang="en" id="html"  class="scroll-smooth" class="">
-
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./src/Jair.svg" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="./css/index.css" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="./src/iconoweb.svg" />
-    <script src="./js/darkmode.js" type="module"></script>
-    <title>Portafolio</title>
-    <meta name="description" content="Portafolio profesional de Jair - Amigo y vecino de la programacion.">
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <link href="./css/index.css" rel="stylesheet" />
+    <script type="module" src="./Js/main.js"></script>
+    <title>Jair | Frontend Developer</title>
   </head>
 
-  
-  <body class="font-poppins">
-    <header class="">
-      <div class="fixed z-50 top-0 w-full ">
-        <nav class="flex items-center w-full h-20 px-0 bg-[#020617]/0 backdrop-blur-lg border-b-2 border-[#020617]/5 
-             text-[#F1F5F9] ">
-          
-          <div class="flex-1 flex justify-start">
-                <a href="./index.html" class="transition-transform duration-300 hover:scale-101 active:scale-95">
-                <img 
-                    src="./src/Logoestesi.png" 
-                    alt="Logo de Jair Suarez" 
-                    class="h-15 w-auto mb-0"
-                    />                
-                </a>
-              </div>
-                <ul class="flex-1 flex justify-center gap-10  text-2xl">
-                  <li class="hover:text-[#0EA5E9]/80 cursor-pointer">
-                   <a href="#inicio">Inicio</a>
-                   </li>
-                   <li class="hover:text-[#0EA5E9]/80 cursor-pointer">
-                   <a href="#sobremi">Sobre mi</a>
-                   </li>
-                   <li class="hover:text-[#0EA5E9]/80 cursor-pointer">
-                   <a href="#habilidades">Habilidades</a>
-                   </li>
-                   <li class="hover:text-[#0EA5E9]/80 cursor-pointer">
-                   <a href="#contacto">Contacto</a>
-                   </li>
-                   </ul>
-                   <div class="flex-1 flex justify-end">
-                   <a href="https://api.whatsapp.com/send?phone=593989200977&text=Prueba" target="_blank"                          
-                   class=" w-13 mr-22 hover:scale-105 active:scale-89 transition-transform duration-300">
-              <img src="./src/WhatsApp_icon.png" alt="WhatsApp" ></a>
-          </div>                      
-        </nav>
+  <body class="bg-slate-50 font-sans text-slate-900 overflow-x-hidden">
+    <header
+      id="header"
+      class="fixed top-0 w-full z-50 transition-all duration-300 px-4 py-4"
+    >
+      <div
+        class="max-w-6xl mx-auto flex justify-between items-center bg-white/70 backdrop-blur-md p-4 rounded-2xl shadow-sm border border-white/20"
+      >
+        <h1 class="font-black text-2xl tracking-tighter text-blue-900">
+          JAIR <span class="text-amber-500">DEV</span>
+        </h1>
+
+        <div class="flex items-center gap-4">
+          <button
+            id="button1"
+            class="text-blue-900 hover:scale-110 transition-transform md:hidden"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="currentColor"
+              class="size-8"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+              />
+            </svg>
+          </button>
+          <nav
+            id="nav"
+            class="hidden md:block absolute md:static top-20 left-4 right-4 bg-white md:bg-transparent shadow-xl md:shadow-none rounded-xl p-4 md:p-0 border md:border-none border-slate-100"
+          >
+            <ul
+              class="flex flex-col md:flex-row gap-6 text-blue-900 font-bold items-center"
+            >
+              <li class="hover:text-amber-500 transition-colors">
+                <a href="#">Inicio</a>
+              </li>
+              <li class="hover:text-amber-500 transition-colors">
+                <a href="#habilidades">Habilidades</a>
+              </li>
+              <li class="hover:text-amber-500 transition-colors">
+                <a href="#contacto">Contacto</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
       </div>
     </header>
 
+    <button
+      id="dark-mode-toggle"
+      class="p-3 rounded-full bg-slate-100 dark:bg-slate-800 text-blue-900 dark:text-amber-400 hover:scale-110 transition-all duration-300 shadow-sm border border-slate-200 dark:border-slate-700"
+    >
+      <svg
+        id="sun-icon"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="2"
+        stroke="currentColor"
+        class="size-6 hidden"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M3 12h2.25m.386-6.364 1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M3 12h2.25m.386-6.364 1.591-1.591M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
+        />
+      </svg>
+      <svg
+        id="moon-icon"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="2"
+        stroke="currentColor"
+        class="size-6"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"
+        />
+      </svg>
+    </button>
 
-    <section id="inicio" class="bg-[#020617] dark:bg-blue-950 text-[#F1F5F9] dark:text-[#6b8829] flex justify-center items-center min-h-screen text-center">
-      <div>
-          <div 
-          class="left-0 right-0 flex justify-center text-center">
-          <p class="text-5xl top-50  absolute   px-4  font-bold">Soy
-          <strong
-          class="bg-[#020617]/20 backdrop-blur-md border border-[#0EA5E9]/30  text-6xl  px-5 rounded-4xl text-[#0EA5E9]/80 font-bold ">Jair Suarez</strong>
-          programador web <strong
-          class="bg-[#020617]/20 backdrop-blur-md border border-[#0EA5E9]/30  text text-6xl  px-5 rounded-4xl text-[#0EA5E9]/80 font-bold hover:bg-[#020617]/30">Frontend</strong></p>
-          </div>
-          <div>
-          <img class="w-124.5 drop-shadow-[0_0_100px_rgba(14,165,233,1)] z-10 " src="./src/Jair.svg" alt="Jair Suarez">
-          </div>
+    <section
+      class="min-h-screen flex flex-col justify-center items-center pt-20 px-4 text-center"
+    >
+      <div
+        class="animate-on-scroll opacity-0 translate-y-10 transition-all duration-1000"
+      >
+        <span
+          class="bg-blue-100 text-blue-700 px-4 py-1 rounded-full text-sm font-bold uppercase tracking-widest"
+          >Disponible para trabajar</span
+        >
+        <h2 class="text-5xl md:text-7xl font-black text-blue-900 mt-6 mb-4">
+          Frontend Developer
+        </h2>
+        <p class="text-xl text-slate-600 max-w-2xl mx-auto mb-8">
+          Especializado en crear experiencias digitales modernas con React,
+          Tailwind y JavaScript.
+        </p>
+        <div class="flex gap-4 justify-center">
+          <a
+            href="#contacto"
+            class="bg-blue-900 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-800 transition-all shadow-lg hover:-translate-y-1"
+            >Contactar</a
+          >
+          <a
+            href="./pages/bienvenida.html"
+            class="bg-white text-blue-900 border border-slate-200 px-8 py-4 rounded-xl font-bold hover:bg-slate-50 transition-all shadow-sm"
+            >Ver Proyectos</a
+          >
+        </div>
       </div>
+    </section>
 
+    <main id="habilidades" class="max-w-6xl mx-auto px-4 py-24">
+      <h2
+        class="text-3xl font-black text-blue-900 mb-12 text-center animate-on-scroll opacity-0 translate-y-10 transition-all duration-1000"
+      >
+        Mis Habilidades
+      </h2>
+      <div id="contenedor" class="grid grid-cols-2 md:grid-cols-4 gap-6"></div>
+    </main>
 
-      <div class="bg-[#020617]/20 backdrop-blur-3xl border border-[#0EA5E9]/30 w-100 h-50 -rotate-6 absolute top-115 left-20 rounded-3xl hover:bg-[#22C55E]/5 ">
-          <p class="text-3xl text-[#0EA5E9]/80 font-bold   pt-5 px-10 text-left z-20">Reseña de un cliente de <em class="underline">Australia</em>: </p><img src="./src/Review.svg" alt="Logo" class="absolute top-9 left-50 w-50">
-          <p class="text-2xl font-light text-[#F1F5F9] text-center mt-3 px-10"><em>"I loved <em>Fizzer's</em> work, I want to <em>continue</em> working with him".</em></p>
-            </div>
-          <div class="bg-[#020617]/20 backdrop-blur-md border border-[#0EA5E9]/30 w-100 h-50 rotate-6 absolute top-115 right-20 rounded-3xl hover:bg-[#22C55E]/5">
-          <p class="text-3xl text-[#0EA5E9] font-bold   pt-5 px-10 text-center ">Me especializo en <em class="text-4xl text-[#F1F5F9]">Tailwind</em> </p><img src="./src/tailwind.png" alt="Tailwind" class="absolute top-27 left-33 w-30 -rotate-14">          
+    <section id="contacto" class="bg-blue-900 py-24 px-4">
+      <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div
+          class="text-white animate-on-scroll opacity-0 translate-y-10 transition-all duration-1000"
+        >
+          <h2 class="text-4xl font-black mb-6">
+            ¿Tienes un proyecto en mente?
+          </h2>
+          <p class="text-blue-100 text-lg mb-8">
+            Hablemos sobre cómo puedo ayudarte a construir una interfaz moderna
+            y eficiente.
+          </p>
+        </div>
+
+        <form
+          id="formulario"
+          class="flex flex-col gap-4 bg-white p-8 rounded-3xl shadow-2xl animate-on-scroll opacity-0 translate-y-10 transition-all duration-1000"
+        >
+          <div class="flex flex-col gap-1">
+            <label class="font-bold text-slate-700">Nombre</label>
+            <input
+              type="text"
+              name="nombre"
+              required
+              class="bg-slate-50 border border-slate-200 rounded-xl h-12 px-4 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+            />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="font-bold text-slate-700">Correo</label>
+            <input
+              type="email"
+              name="email"
+              required
+              class="bg-slate-50 border border-slate-200 rounded-xl h-12 px-4 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+            />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="font-bold text-slate-700">Mensaje</label>
+            <textarea
+              name="mensaje"
+              required
+              rows="4"
+              class="bg-slate-50 border border-slate-200 rounded-xl p-4 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="bg-amber-500 text-blue-950 h-14 rounded-xl font-black text-lg hover:bg-amber-400 active:scale-95 transition-all mt-4"
+          >
+            Enviar Mensaje
+          </button>
+        </form>
       </div>
-      <div>
-          <a class="bg-[#0EA5E9]/60 border-2 border-[#020617] font-bold text-[#020617] px-40 py-3 rounded-3xl hover:bg-[#F1F5F9]  hover:text-[#020617] absolute z-20 top-190
-          right-155 hover:border-2 hover:font-bold hover:border-[#020617]  hover:animate-bounce transition-transform duration-300" href="index.html">Ver Proyectos</a>
-          
-          </div>
-          <span class="absolute top-80 right-40 text-9xl font-mono text-white/20 rotate-6 select-none pointer-events-none ">
-          &lt;/&gt;
-          </span> 
-          </div>
-          <span class="absolute bottom-25 left-50 text-9xl font-mono text-white/20 -rotate-12 select-none pointer-events-none z-0 ">
-          &lt;/&gt;
-          </span> 
-      </section>
+    </section>
 
-
-       <section id="sobremi" class="bg-linear-[180deg,#020617_8%,#818CF8_100%] text-[#F1F5F9]">
-          <main class="flex  flex-col text-center gap-10 px-90 py-40  ">
-          <h1 class="font-extrabold text-8xl pb-20  text-[#F1F5F9]">¿Quien soy?</h1>
-          <p class="text-3xl font-poppins">Dicen que la perfección no existe, pero crear el estado digital ideal para el usuario es mi obsesión personal.</p>
-          <p class="text-3xl ">Creativo es mi segundo nombre. ¿Listo para llevar tu idea al siguiente nivel?.</p>
-          <p class="text-3xl font-serif"><em>"...creo en el trabajo bien hecho y en la integridad del código. Al final del día, por sus frutos los conoceréis".</em>.</p>
-          <div>
-          <a class="bg-[#020617] font-bold text-[#F1F5F9] px-40 py-3 rounded-3xl hover:bg-[#F1F5F9] left-155 mt-4 hover:text-[#020617] absolute z-20  hover:border-2 hover:font-bold hover:border-[#020617]  hover:animate-bounce transition-transform duration-300" href="index.html">Ver Frutos</a>
-          </div>
-          <img class="absolute z-10 -rotate-6 top-250 left-20 w-30 rounded-4xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]" src="./src/Foto1.jpg" alt="Mi Perfil">
-          <img class="absolute z-10 rotate-6 top-250 right-20 w-30 rounded-4xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]" src="./src/Foto2.jpg" alt="Mi foto">
-          <img class="absolute z-10 rotate-6 top-340 right-30 w-30 rounded-4xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]" src="./src/Foto3.jpg" alt="Jair Suarez">
-          <img class="absolute z-10 -rotate-6 top-340 left-30 w-30 rounded-4xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]" src="./src/Foto4.jpg" alt="Jair Suarez">
-          </main>
-          <div>
-      </section>
-
-
-      <section id="habilidades" class="bg-linear-[180deg,#818CF8_10%,#020617_95%] min-h-screen ">        
-          <h2 class="text-8xl font-bold text-center  py-30 text-[#F1F5F9]  cursor-default">3 meses de experiencia en </h2>
-      
-          <div class="grid  md:grid-cols-4 gap-4 max-w-3xl mx-auto h-auto ">
-          <div class="   hover:shadow-2xl hover:shadow-[#42c653] rounded-2xl flex justify-center items-center p-6 ">
-          <img class="items-center py-3   hover:scale-110 transition-transform duration-300" src="./src/WhatsApp_icon.png" alt="">
-          </div>
-          <div class="   hover:shadow-2xl hover:shadow-[#e44d26] rounded-2xl flex justify-center items-center p-6 ">
-          <img class=" items-center py-3  hover:scale-110 transition-transform duration-300" src="./src/html.svg" alt="">
-          </div>
-          <div class="hover:shadow-2xl hover:shadow-[#2196f3] rounded-2xl  flex justify-center items-center p-6 aspect-square">
-          <img class=" items-center py-3  hover:scale-110 transition-transform duration-300" src="./src//css.svg" alt="">
-          </div>
-          <div class="hover:shadow-2xl hover:shadow-[#f7df1e] rounded-2xl  flex justify-center items-center p-6 aspect-square">
-          <img class="items-center py-3 hover:scale-110 transition-transform duration-300" src="./src/javascript.svg" alt="">
-          </div>
-          <div class="hover:shadow-2xl hover:shadow-[#41873f] rounded-2xl  flex justify-center items-center p-6 aspect-square">
-          <img class="items-center py-9.5  hover:scale-110 transition-transform duration-300" src="./src/nodejs.svg" alt="">
-          </div>
-          <div class="hover:shadow-2xl hover:shadow-[#14c2b8] rounded-2xl  flex justify-center items-center p-6 aspect-square">
-          <img class="items-center py-9.5 hover:scale-110 transition-transform duration-300" src="./src/tailwind.png" alt="">
-          </div>
-          <div class="hover:shadow-2xl hover:shadow-[#20c4cb] rounded-2xl  flex justify-center items-center p-6 aspect-square">
-          <img class="items-center py-3 hover:scale-110 transition-transform duration-300" src="./src/canva.svg" alt="">
-          </div>
-          <div class="hover:shadow-2xl hover:shadow-[#cb3837] rounded-2xl  flex justify-center items-center p-6 aspect-square">
-          <img class="items-center py-3 hover:scale-110 transition-transform duration-300" src="./src/npm.svg" alt="">
-          </div>
-          </div>
-          
-          <span class="absolute top-550 right-50 text-7xl font-mono text-white/20 rotate-6 select-none pointer-events-none ">
-          &lt;/&gt;
-          </span> 
-          </div>
-          <span class="absolute top-500 left-40 text-9xl font-mono text-white/20 -rotate-12 select-none pointer-events-none z-0 ">
-          &lt;/&gt;
-          </span> 
-          <span class="absolute top-600 left-40 text-5xl font-mono text-white/20 rotate-12 select-none pointer-events-none z-0 ">
-          { }
-          </span> 
-          </span> 
-          <span class="absolute top-640 left-120 text-5xl font-mono text-white/20 -rotate-12 select-none pointer-events-none z-0 ">
-          { }
-          </span> 
-          <span class="absolute top-620 right-70 text-6xl font-mono text-white/20 rotate-12 select-none pointer-events-none z-0 ">
-          div
-          </span>
-          <span class="absolute top-500 right-120 text-5xl font-mono text-white/20 rotate-12 select-none pointer-events-none z-0 ">
-          { }
-          </span> 
-          <span class="absolute top-480 right-20 text-6xl font-mono text-white/20 -rotate-12 select-none pointer-events-none z-0 ">
-          div
-          </span>
-      </section>
-
-
-
-      <section id="contacto" class="bg-linear-[369deg,#0EA5E9_0%,#020617_30%] flex justify-center items-center ">
-            <div class="bg-[#020617]/20 backdrop-blur-3xl border border-[#0EA5E9]/30 text-[#F1F5F9] h-180  flex flex-col justify-center items-center px-10 py-10 my-10 rounded-3xl"> 
-           <form class="flex flex-col justify-center items-center px-40" action="#" method="post">
-            <h2 class="text-5xl font-bold text-center top-10 absolute text-[#F1F5F9] ">Contactame</h2>
-            <div class="   flex flex-col justify-center items-center   absolute top-32   ">
-            <label class="text-3xl" for="name">Nombre</label>
-            <input class="text-center  py-3 mt-3 border border-[#0EA5E9]/30 rounded-2xl text-lg text-[16px] text-[#F1F5F9]/30 focus:text-[#F1F5F9] w-90" maxlength="38" type="text" name="name" id="name" placeholder="¿Como te llamas?" required>
-            </div>
-           <div class=" absolute top-64 flex flex-col justify-center items-center">
-            <label class="text-3xl" for="correo">Correo</label>
-            <input class="text-center  py-3 mt-3 border border-[#0EA5E9]/30 rounded-2xl text-[16px] text-[#F1F5F9]/30  w-90 focus:text-[#F1F5F9] " maxlength="38" type="email" name="correo" id="correo" placeholder="ejemplo@email.com" required>
-            </div>
-            <div class=" absolute top-96 flex flex-col justify-center items-center ">
-            <label class="text-3xl" for="mensaje">Mensaje</label>
-            <textarea class="text-center py-3 mt-3 border border-[#0EA5E9]/30 rounded-2xl text-lg text-[20px] text-[#F1F5F9]/30 focus:text-[#F1F5F9] w-90 h-30 wrap-break-word resize-none p-3 overflow-hidden " maxlength="120" type="text" name="mensaje" id="mensaje" placeholder="Cuentame tu proyecto"></textarea>
-            </div>
-            <button class="text-3xl font-poppins font-semibold px-15 py-4 rounded-4xl cursor-pointer  active:text-2xl transition-transform duration-300 absolute bottom-15 flex flex-col justify-center items-center bg-[#020617]/20 backdrop-blur-3xl border border-[#0EA5E9]/30 " type="submit">Enviar</button>
-            </form>
-            </div>
-            <span class="absolute top-760 right-20 text-5xl font-mono text-white/20 -rotate-12 select-none pointer-events-none z-0 ">
-            ✉
-            </span>
-           <span class="absolute top-750 left-20 text-6xl font-mono text-white/20 -rotate-12 select-none pointer-events-none z-0 ">
-            ➚
-          </span>
-            <span class="absolute top-700 right-100 text-3xl font-mono text-white/20 -rotate-70 select-none pointer-events-none z-10 ">
-            ➚
-            </span>
-            <span class="absolute top-680 right-120 text-8xl font-mono text-white/20 rotate-12 select-none pointer-events-none z-10 ">
-            ✉
-            </span>
-            <span class="absolute top-690 left-70 text-6xl font-mono text-white/20 -rotate-12 select-none pointer-events-none z-10 ">
-            ✉
-            </span>
-            <span class="absolute top-800 left-120 text-3xl font-mono text-white/20 -rotate-12 select-none pointer-events-none z-10 ">
-            ✉
-            </span>
-            <span class="absolute top-650 right-60 text-6xl font-mono text-white/20 rotate-79 select-none pointer-events-none z-10 ">
-            ➚
-            </span>
-            <span class="absolute top-740 right-90 text-7xl font-mono text-white/20 -rotate-12 select-none pointer-events-none z-10 ">
-            ✉
-            </span>
-            <span class="absolute top-730 left-120 text-2xl font-mono text-white/20 rotate-40 select-none pointer-events-none z-10 ">
-            ✉
-            </span>
-            <span class="absolute top-830 right-350 text-6xl font-mono text-white/20 -rotate-12 select-none pointer-events-none z-10 ">
-            ✉
-            </span>
-            <span class="absolute top-800 right-140 text-6xl font-mono text-white/20 rotate-12 select-none pointer-events-none z-10 ">
-            ✉
-            </span>  
-      </section>
-
-
+    <footer class="py-12 text-center text-slate-500 font-medium">
+      &copy; 2026 Jair Suarez
+    </footer>
   </body>
-  <footer class="bg-linear-[30deg,#0EA5E9_0%,#020617_100%] flex justify-center items-center border-t border-[#0EA5E9]/30">
-    <p class="py-1 text-center">Esta pagina fue creada por Jair Suarez</p>
-  </footer>
 </html>

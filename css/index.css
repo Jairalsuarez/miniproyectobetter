@@ -1,5 +1,8 @@
+/* En tu archivo css/styles.css */
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
-@theme {
-  --font-poppins: Poppins, sans-serif;
+
+@layer base {
+  body {
+    @apply transition-colors duration-500 ease-in-out;
+  }
 }
